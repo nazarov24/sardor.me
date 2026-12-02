@@ -1,0 +1,60 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.full_name|default:"Портфолио" }} — {{ profile.headline }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ profile.headline }}{% if profile.location %}, {{ profile.location }}{% endif %}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ profile.full_name }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <link rel="alternate" type="application/rss+xml" title="Блог" href="{% url 'post_feed' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="{% url 'home' %}"><span class="mono">~/</span>{{ profile.full_name|default:"portfolio" }}</a>
+    <nav>
+      {% with u=request.resolver_match.url_name %}
+      <a href="{% url 'resume' %}" {% if u == 'resume' %}class="active"{% endif %}>Резюме</a>
+      <a href="{% url 'project_list' %}" {% if u == 'project_list' or u == 'project_detail' %}class="active"{% endif %}>Проекты</a>
+      <a href="{% url 'achievement_list' %}" {% if u == 'achievement_list' %}class="active"{% endif %}>Достижения</a>
+      <a href="{% url 'post_list' %}" {% if u == 'post_list' or u == 'post_detail' or u == 'post_tag' %}class="active"{% endif %}>Блог</a>
+      {% endwith %}
+      <button class="theme-btn" type="button" aria-label="Сменить тему" onclick="toggleTheme()"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© {% now "Y" %} {{ profile.full_name }}</span>
+    <span class="links">
+      {% if profile.email %}<a href="mailto:{{ profile.email }}">Email</a>{% endif %}
+      {% if profile.telegram %}<a href="https://t.me/{{ profile.telegram }}">Telegram</a>{% endif %}
+      {% if profile.github %}<a href="{{ profile.github }}">GitHub</a>{% endif %}
+      {% if profile.linkedin %}<a href="{{ profile.linkedin }}">LinkedIn</a>{% endif %}
+      <a href="{% url 'post_feed' %}">RSS</a>
+    </span>
+  </div>
+</footer>
+<script>
+  function toggleTheme() {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  }
+</script>
+</body>
+</html>

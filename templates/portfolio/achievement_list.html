@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Достижения — {{ profile.full_name }}{% endblock %}
+{% block content %}
+<h1 class="page-title">Курсы и достижения</h1>
+{% if kinds %}
+<div class="filters">
+  <a href="?" class="chip {% if not active_kind %}on{% endif %}">Все</a>
+  {% for k, label in kinds %}<a href="?kind={{ k }}" class="chip {% if active_kind == k %}on{% endif %}">{{ label }}</a>{% endfor %}
+</div>
+{% endif %}
+<div class="grid">
+  {% for a in achievements %}{% include "portfolio/_achievement_card.html" with full=True %}{% empty %}
+  <p class="empty">Пока нет записей. Добавить курс, сертификат или награду можно в админке.</p>
+  {% endfor %}
+</div>
+{% endblock %}

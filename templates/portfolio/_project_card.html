@@ -1,0 +1,6 @@
+<a class="card project" href="{{ p.get_absolute_url }}">
+  {% if p.cover %}<img src="{{ p.cover.url }}" alt="{{ p.title }}" loading="lazy">{% endif %}
+  <h3>{{ p.title }}</h3>
+  <p class="muted">{{ p.summary }}</p>
+  {% if p.tech_list %}<div class="chips">{% for t in p.tech_list %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+</a>

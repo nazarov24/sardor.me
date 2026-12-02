@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load md %}
+{% block title %}{{ post.title }} — {{ profile.full_name }}{% endblock %}
+{% block description %}{{ post.excerpt|default:post.title }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="article">
+  <a class="back" href="{% url 'post_list' %}">← Блог</a>
+  <h1>{{ post.title }}</h1>
+  <div class="mono small muted">{{ post.published_at|date:"d.m.Y" }} · {{ post.reading_minutes }} мин чтения</div>
+  {% if post.tags.all %}<div class="chips">{% for t in post.tags.all %}<a class="chip" href="{% url 'post_tag' t.slug %}">#{{ t.name }}</a>{% endfor %}</div>{% endif %}
+  {% if post.cover %}<img class="cover" src="{{ post.cover.url }}" alt="{{ post.title }}">{% endif %}
+  <div class="prose">{{ post.body|markdown }}</div>
+</article>
+{% endblock %}

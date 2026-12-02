@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load md %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    {% if profile.open_to_work %}<span class="status"><i></i>Открыт к предложениям</span>{% endif %}
+    <h1>{{ profile.full_name }}</h1>
+    <p class="lead">{{ profile.headline }}{% if profile.location %} · {{ profile.location }}{% endif %}</p>
+    <div class="prose">{{ profile.about|markdown }}</div>
+    <div class="cta">
+      <a class="btn primary" href="{% url 'resume' %}">Смотреть резюме</a>
+      {% if profile.email %}<a class="btn" href="mailto:{{ profile.email }}">Написать</a>{% endif %}
+      {% if profile.resume_file %}<a class="btn" href="{{ profile.resume_file.url }}" download>Скачать CV</a>{% endif %}
+    </div>
+  </div>
+  {% if profile.avatar %}<img class="avatar" src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">{% endif %}
+</section>
+
+{% if skills %}
+<section>
+  <h2 class="section-title">Навыки</h2>
+  <div class="skills">
+    {% for label, items in skills %}
+    <div><div class="skill-cat">{{ label }}</div><div class="chips">{% for s in items %}<span class="chip">{{ s.name }}</span>{% endfor %}</div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section>
+  <h2 class="section-title">Опыт</h2>
+  {% include "portfolio/_experience.html" %}
+</section>
+
+{% if projects %}
+<section>
+  <div class="section-head"><h2 class="section-title">Проекты</h2><a href="{% url 'project_list' %}">Все →</a></div>
+  <div class="grid">{% for p in projects %}{% include "portfolio/_project_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section>
+  <div class="section-head"><h2 class="section-title">Курсы и достижения</h2><a href="{% url 'achievement_list' %}">Все →</a></div>
+  {% if achievements %}
+    <div class="grid">{% for a in achievements %}{% include "portfolio/_achievement_card.html" %}{% endfor %}</div>
+  {% else %}
+    <p class="empty">Скоро здесь появятся курсы и сертификаты.</p>
+  {% endif %}
+</section>
+
+<section>
+  <div class="section-head"><h2 class="section-title">Блог</h2><a href="{% url 'post_list' %}">Все записи →</a></div>
+  {% for post in posts %}{% include "portfolio/_post_item.html" %}{% empty %}<p class="empty">Первые записи уже в работе.</p>{% endfor %}
+</section>
+{% endblock %}

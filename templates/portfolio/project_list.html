@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Проекты — {{ profile.full_name }}{% endblock %}
+{% block content %}
+<h1 class="page-title">Проекты</h1>
+<div class="grid">
+  {% for p in projects %}{% include "portfolio/_project_card.html" %}{% empty %}<p class="empty">Пока пусто.</p>{% endfor %}
+</div>
+{% endblock %}

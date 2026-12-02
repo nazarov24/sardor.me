@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% load md %}
+{% block title %}Резюме — {{ profile.full_name }}{% endblock %}
+{% block content %}
+<div class="resume-actions no-print">
+  <button class="btn primary" onclick="window.print()">Сохранить в PDF</button>
+  {% if profile.resume_file %}<a class="btn" href="{{ profile.resume_file.url }}" download>Скачать оригинал</a>{% endif %}
+</div>
+
+<article class="resume">
+  <header class="resume-head">
+    <h1>{{ profile.full_name }}</h1>
+    <p class="lead">{{ profile.headline }}{% if profile.location %} | {{ profile.location }}{% endif %}</p>
+    <p class="small">
+      {% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}
+      {% if profile.phone %} · {{ profile.phone }}{% endif %}
+      {% if profile.telegram %} · t.me/{{ profile.telegram }}{% endif %}
+      {% if profile.github %} · <a href="{{ profile.github }}">{{ profile.github }}</a>{% endif %}
+    </p>
+    {% if skills %}<p class="small mono">{% for label, items in skills %}{% for s in items %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </header>
+
+  <h2>Опыт работы</h2>
+  {% include "portfolio/_experience.html" %}
+
+  {% if projects %}
+  <h2>Проекты</h2>
+  {% for p in projects %}
+    <div class="resume-item">
+      <h3><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
+      <p>{{ p.summary }}</p>
+      {% if p.tech_list %}<div class="chips">{% for t in p.tech_list %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+    </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if educations %}
+  <h2>Образование</h2>
+  {% for ed in educations %}
+    <div class="resume-item">
+      <div class="tl-head"><h3>{{ ed.institution }}</h3><span class="date mono">{{ ed|period }}</span></div>
+      {% if ed.degree %}<div>{{ ed.degree }}</div>{% endif %}
+      {% if ed.location %}<div class="muted small">{{ ed.location }}</div>{% endif %}
+      <div class="prose">{{ ed.description|markdown }}</div>
+    </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if achievements %}
+  <h2>Курсы и сертификаты</h2>
+  <ul class="ach-list">
+    {% for a in achievements %}
+      <li><span class="mono small">{{ a.date|date:"m.Y" }}</span> <strong>{{ a.title }}</strong>{% if a.issuer %} — {{ a.issuer }}{% endif %} <span class="muted small">({{ a.get_kind_display }})</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% endblock %}

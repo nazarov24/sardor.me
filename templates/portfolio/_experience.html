@@ -1,0 +1,14 @@
+{% load md %}
+<ol class="timeline">
+  {% for e in experiences %}
+  <li>
+    <div class="tl-head">
+      <h3>{{ e.position }} <span class="muted">· {{ e.company }}</span></h3>
+      <span class="date mono">{{ e|period }}</span>
+    </div>
+    {% if e.location %}<div class="muted small">{{ e.location }}</div>{% endif %}
+    <div class="prose">{{ e.description|markdown }}</div>
+    {% if e.tech_list %}<div class="chips">{% for t in e.tech_list %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ol>

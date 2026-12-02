@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Блог — {{ profile.full_name }}{% endblock %}
+{% block content %}
+<h1 class="page-title">Блог{% if tag %} <span class="muted">#{{ tag.name }}</span>{% endif %}</h1>
+<form class="search" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Поиск по записям…"></form>
+{% if tags %}
+<div class="filters">
+  <a class="chip {% if not tag %}on{% endif %}" href="{% url 'post_list' %}">Все</a>
+  {% for t in tags %}<a class="chip {% if tag == t %}on{% endif %}" href="{% url 'post_tag' t.slug %}">#{{ t.name }}</a>{% endfor %}
+</div>
+{% endif %}
+{% for post in page %}{% include "portfolio/_post_item.html" %}{% empty %}<p class="empty">Записей пока нет.</p>{% endfor %}
+{% if page.has_other_pages %}
+<nav class="pager">
+  {% if page.has_previous %}<a class="btn" href="?page={{ page.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">← Новее</a>{% endif %}
+  <span class="muted small">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn" href="?page={{ page.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">Старее →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,6 @@
+<article class="post-item">
+  <div class="mono small muted">{{ post.published_at|date:"d.m.Y" }} · {{ post.reading_minutes }} мин</div>
+  <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+  {% if post.excerpt %}<p class="muted">{{ post.excerpt }}</p>{% endif %}
+  {% if post.tags.all %}<div class="chips">{% for t in post.tags.all %}<a class="chip" href="{% url 'post_tag' t.slug %}">#{{ t.name }}</a>{% endfor %}</div>{% endif %}
+</article>

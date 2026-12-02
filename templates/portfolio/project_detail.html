@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load md %}
+{% block title %}{{ project.title }} — {{ profile.full_name }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block content %}
+<article class="article">
+  <a class="back" href="{% url 'project_list' %}">← Все проекты</a>
+  <h1>{{ project.title }}</h1>
+  <p class="lead">{{ project.summary }}</p>
+  {% if project.tech_list %}<div class="chips">{% for t in project.tech_list %}<span class="chip">{{ t }}</span>{% endfor %}</div>{% endif %}
+  <div class="row-links">
+    {% if project.url %}<a class="btn" href="{{ project.url }}" target="_blank" rel="noopener">Открыть проект ↗</a>{% endif %}
+    {% if project.repo_url %}<a class="btn" href="{{ project.repo_url }}" target="_blank" rel="noopener">Код ↗</a>{% endif %}
+  </div>
+  {% if project.cover %}<img class="cover" src="{{ project.cover.url }}" alt="{{ project.title }}">{% endif %}
+  <div class="prose">{{ project.body|markdown }}</div>
+</article>
+{% endblock %}
